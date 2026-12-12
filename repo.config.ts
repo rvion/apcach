@@ -5,6 +5,8 @@ export default defineRepo({
     speaksAs: 'rvion',
     visibility: 'public',
     venues: [],
+    // the hooks hold this Mac's paths and the repo is public: they stay untracked, installed by `sk hooks install`
+    off: { SK034: 'the commit hooks are local to this Mac: the repo is public, and they name its paths' },
     hooks: {
         // the repo's folder name is the library's own public name and its main function, apcach(): no leak
         leakAllow: [
