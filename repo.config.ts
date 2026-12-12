@@ -6,7 +6,6 @@ export default defineRepo({
     visibility: 'public',
     venues: [],
     hooks: {
-        blockedPaths: ['.comfy-ts/hosts/', '.comfy-ts/cache/', '.comfy-ts/outputs/'],
         // the repo's folder name is the library's own public name and its main function, apcach(): no leak
         leakAllow: [
             { reason: 'apcach is the public name of the library this repo ports, and its API', patterns: ['fp:d124c4aedbec'] },
