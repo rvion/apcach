@@ -1,5 +1,5 @@
 import type { Color, Oklch, P3, Rgb } from 'culori'
-import type { ContrastRatio, ContrastModel, SearchDirection, RGB_or_P3 } from '../types'
+import type { ContrastRatio, ContrastModel, SearchDirection, RGB_or_P3 } from '../types.ts'
 
 export const TO_FIND = Symbol('TO_FIND')
 
@@ -14,8 +14,9 @@ export type ContrastConfig = {
     contrastModel: ContrastModel
     searchDirection: SearchDirection
     // ----
-    bgColor: Oklch | typeof TO_FIND
-    fgColor: Oklch | typeof TO_FIND
+    // the color as given (parsed, its own mode): the original converts it only when it measures
+    bgColor: Color | typeof TO_FIND
+    fgColor: Color | typeof TO_FIND
 }
 
 // 3. ------------------------------------------------------------

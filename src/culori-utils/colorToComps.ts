@@ -1,8 +1,8 @@
 import type { Color, P3, Rgb } from 'culori'
-import type { ColorSpace, ContrastModel } from '../types'
+import type { ColorSpace, ContrastModel } from '../types.ts'
 
-import { convertToP3, convertToRgb } from './culoriUtils'
-import { log } from '../utils/log'
+import { convertToP3, convertToRgb } from './culoriUtils.ts'
+import { log } from '../utils/log.ts'
 
 export function colorToComps(
     //

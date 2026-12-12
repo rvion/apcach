@@ -1,12 +1,12 @@
-import type { ContrastConfig } from '../contrast/contrastConfig'
-import type { ColorSpace, ContrastModel, Maybe, SearchDirection } from '../types'
+import type { ContrastConfig } from '../contrast/contrastConfig.ts'
+import type { ColorSpace, ContrastModel, Maybe, SearchDirection } from '../types.ts'
 
 import { parse, type Color, type Oklch } from 'culori'
-import { clampColorToSpace } from '../clamp/clampColorToSpace'
-import { crToBg, crToFg } from '../contrast/crTo'
-import { apcach } from '../index'
-import { convertToOklch_orThrow } from '../culori-utils/culoriUtils'
-import { calcContrast } from '../scoring/calcContrast'
+import { clampColorToSpace } from '../clamp/clampColorToSpace.ts'
+import { crToBg, crToFg } from '../contrast/crTo.ts'
+import { apcach } from '../index.ts'
+import { convertToOklch_orThrow } from '../culori-utils/culoriUtils.ts'
+import { calcContrast } from '../scoring/calcContrast.ts'
 
 /**
  * The apcach format can be restored from color in CSS format

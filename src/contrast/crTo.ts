@@ -1,7 +1,6 @@
-import { parse, type Oklch } from 'culori'
-import type { ContrastRatio, ContrastModel, SearchDirection } from '../types'
-import { TO_FIND, type ContrastConfig } from './contrastConfig'
-import { convertToOklch_orThrow } from '../culori-utils/culoriUtils'
+import { parse, type Color } from 'culori'
+import type { ContrastRatio, ContrastModel, SearchDirection } from '../types.ts'
+import { TO_FIND, type ContrastConfig } from './contrastConfig.ts'
 
 /** TODO */
 export function crToBg(
@@ -77,17 +76,19 @@ export function crToFgBlack(
     return crToFg('black', cr, contrastModel, searchDirection)
 }
 
-function _stringToColor(str: string): Oklch {
+function _stringToColor(str: string): Color {
     switch (str) {
         case 'black':
             return { mode: 'oklch', l: 0, c: 0, h: 0 } // 'oklch(0 0 0)'
         case 'white':
             return { mode: 'oklch', l: 1, c: 0, h: 0 }
         // 'oklch(1 0 0)'
-        default:
-            // return str
-            return convertToOklch_orThrow(str)
-        // parse(str)
-        // return ,
+        default: {
+            // kept in its own mode, as the original keeps the string: a round trip through oklch
+            // adds float noise that moves the lightness search
+            const color = parse(str)
+            if (color == null) throw new Error(`apcach: cannot parse the color '${str}'`)
+            return color
+        }
     }
 }

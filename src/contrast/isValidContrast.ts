@@ -1,4 +1,4 @@
-import type { ContrastModel, ContrastRatio } from '../types'
+import type { ContrastModel, ContrastRatio } from '../types.ts'
 
 export function isValidContrast(
     //

@@ -1,4 +1,4 @@
-import { Apcach } from './apcach'
+import { Apcach } from './apcach.ts'
 
 // 💬 2024-06-16 rvion
 // | probably not a good way to do things here.

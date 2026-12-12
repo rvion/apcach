@@ -1,12 +1,12 @@
-import type { ContrastConfig, ContrastConfig_Ext } from '../contrast/contrastConfig'
-import type { ColorSpace } from '../types'
-import type { MaxChromaFn } from './maxChroma'
+import type { ContrastConfig, ContrastConfig_Ext } from '../contrast/contrastConfig.ts'
+import type { ColorSpace } from '../types.ts'
+import type { MaxChromaFn } from './maxChroma.ts'
 
-import { contrastToConfig } from '../contrast/contrastToConfig'
-import { isValidContrast } from '../contrast/isValidContrast'
-import { prepareContrastConfig } from '../contrast/prepareContrastConfig'
-import { lightnessFromAntagonist } from '../light/lightnessFromAntagonist'
-import { calcLightness } from '../scoring/calcLightness'
+import { contrastToConfig } from '../contrast/contrastToConfig.ts'
+import { isValidContrast } from '../contrast/isValidContrast.ts'
+import { prepareContrastConfig } from '../contrast/prepareContrastConfig.ts'
+import { lightnessFromAntagonist } from '../light/lightnessFromAntagonist.ts'
+import { calcLightness } from '../scoring/calcLightness.ts'
 
 export type Apcach = {
     lightness: number

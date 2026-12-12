@@ -1,5 +1,5 @@
-import { Apcach, apcach } from './apcach'
-import { clipChroma } from '../utils/misc'
+import { Apcach, apcach } from './apcach.ts'
+import { clipChroma } from '../utils/misc.ts'
 
 export function setChroma(
     //

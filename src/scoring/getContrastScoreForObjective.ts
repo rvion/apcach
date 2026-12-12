@@ -1,7 +1,7 @@
-import type { ContrastConfig_PREPARED } from '../contrast/contrastConfig'
-import { calcContrastFromPreparedColors } from '../calc/calcContrastFromPreparedColors'
-import { ColorSpace, type RGB_or_P3 } from '../types'
-import { blendCompColors } from '../utils/misc'
+import type { ContrastConfig_PREPARED } from '../contrast/contrastConfig.ts'
+import { calcContrastFromPreparedColors } from '../calc/calcContrastFromPreparedColors.ts'
+import { ColorSpace, type RGB_or_P3 } from '../types.ts'
+import { blendCompColors } from '../utils/misc.ts'
 
 export function getContrastScoreForObjective(
     /** color you want to s core */

@@ -1,6 +1,6 @@
-import { type ContrastConfig_PREPARED } from '../contrast/contrastConfig'
-import { convertToOklch_orThrow } from '../culori-utils/culoriUtils'
-import { log } from '../utils/log'
+import { type ContrastConfig_PREPARED } from '../contrast/contrastConfig.ts'
+import { convertToOklch_orThrow } from '../culori-utils/culoriUtils.ts'
+import { log } from '../utils/log.ts'
 
 export function lightnessAndPatch(contrastConfig: ContrastConfig_PREPARED) {
     let antagonistLightness = convertToOklch_orThrow(contrastConfig.colorAntagonist).l

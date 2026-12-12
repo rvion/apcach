@@ -1,9 +1,9 @@
-import type { ColorSpace, ColorInCSSFormat } from '../types'
+import type { ColorSpace, ColorInCSSFormat } from '../types.ts'
 
 import { type Color } from 'culori'
-import { ASSERT_EXAUSTED } from '../utils/assert'
-import { clampColorToP3 } from './_clampColorToP3'
-import { clampColorToSRGB } from './_clampColorToSRGB'
+import { ASSERT_EXAUSTED } from '../utils/assert.ts'
+import { clampColorToP3 } from './_clampColorToP3.ts'
+import { clampColorToSRGB } from './_clampColorToSRGB.ts'
 
 // ----------------------------------------------------------------------
 

@@ -1,7 +1,7 @@
 import { test } from 'bun:test'
 
-import { calcContrast as calcContrast_ } from '../index'
-import { _assertCloseEnough } from './_assertSimilarOklch'
+import { calcContrast as calcContrast_ } from '../index.ts'
+import { _assertCloseEnough } from './_assertSimilarOklch.ts'
 import { parse } from 'culori'
 
 // ----------------------------------------
@@ -79,7 +79,7 @@ test('#4', () => {
     // #0 Original oklch, only first color is in P3
     _assertCloseEnough(
         calcContrast('oklch(40% 0.2 300)', 'oklch(84% 0.25 162)', 'apca', 'p3'),
-        68.33018303187613,
+        68.33018151891864,
     )
 
     // #1 Converted into display-p3 format
@@ -249,7 +249,7 @@ test('#8', () => {
     // #0 Original oklch, both colors are in P3
     _assertCloseEnough(
         calcContrast('oklch(94% 0.23 107)', 'oklch(55% 0.21 150)', 'apca', 'p3'),
-        63.94684474879767,
+        63.946844477404284,
     )
 
     // #1 Converted into display-p3 format
@@ -472,7 +472,7 @@ test('#13', () => {
     // Semitransparent White over Black, oklch
     _assertCloseEnough(
         calcContrast('oklch(100% 0 0 / 50%)', 'oklch(0% 0 0)', 'apca', 'srgb'),
-        34.629082804578125,
+        34.28953217817942,
         0 /* 🔴 */,
     )
 

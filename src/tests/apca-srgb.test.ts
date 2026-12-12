@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test'
 
-import { apcach, apcachToCss, crToBg, crToFg, cssToApcach, maxChroma } from '../index'
-import { _assertSimilarOklch } from './_assertSimilarOklch'
+import { apcach, apcachToCss, crToBg, crToFg, cssToApcach, maxChroma } from '../index.ts'
+import { _assertSimilarOklch } from './_assertSimilarOklch.ts'
 
 // ----------------------------------------
 // CONTRAST BELOW THRESHOLD

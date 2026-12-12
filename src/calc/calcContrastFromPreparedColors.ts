@@ -1,8 +1,8 @@
-import { ColorSpace, type ContrastModel, type RGB_or_P3 } from '../types'
-import { ASSERT_EXAUSTED } from '../utils/assert'
-import { calcApcaP3 } from './calcApcaP3'
-import { calcApcaSrgb } from './calcApcaSrgb'
-import { calcWcag } from './calcWcag'
+import { ColorSpace, type ContrastModel, type RGB_or_P3 } from '../types.ts'
+import { ASSERT_EXAUSTED } from '../utils/assert.ts'
+import { calcApcaP3 } from './calcApcaP3.ts'
+import { calcApcaSrgb } from './calcApcaSrgb.ts'
+import { calcWcag } from './calcWcag.ts'
 
 export function calcContrastFromPreparedColors(
     fgColor: RGB_or_P3,

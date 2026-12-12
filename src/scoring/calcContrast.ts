@@ -1,10 +1,10 @@
-import type { ColorSpace, ColorInCSSFormat, ContrastModel, RGB_or_P3 } from '../types'
+import type { ColorSpace, ColorInCSSFormat, ContrastModel, RGB_or_P3 } from '../types.ts'
 import type { Color, P3, Rgb } from 'culori'
 
-import { calcContrastFromPreparedColors } from '../calc/calcContrastFromPreparedColors'
-import { clampColorToSpace } from '../clamp/clampColorToSpace'
-import { blendCompColors } from '../utils/misc'
-import { colorToComps } from '../culori-utils/colorToComps'
+import { calcContrastFromPreparedColors } from '../calc/calcContrastFromPreparedColors.ts'
+import { clampColorToSpace } from '../clamp/clampColorToSpace.ts'
+import { blendCompColors } from '../utils/misc.ts'
+import { colorToComps } from '../culori-utils/colorToComps.ts'
 
 export function calcContrast(
     fgColor: Color,

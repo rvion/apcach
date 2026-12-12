@@ -1,9 +1,9 @@
 import type { Color, Oklch, P3, Rgb } from 'culori'
-import { TO_FIND, type ContrastConfig, type ContrastConfig_PREPARED } from './contrastConfig'
+import { TO_FIND, type ContrastConfig, type ContrastConfig_PREPARED } from './contrastConfig.ts'
 
-import { ColorSpace } from '../types'
-import { clampColorToSpace } from '../clamp/clampColorToSpace'
-import { colorToComps } from '../culori-utils/colorToComps'
+import { ColorSpace } from '../types.ts'
+import { clampColorToSpace } from '../clamp/clampColorToSpace.ts'
+import { colorToComps } from '../culori-utils/colorToComps.ts'
 
 // TODO: finish cleaning this function
 export function prepareContrastConfig(
@@ -13,9 +13,8 @@ export function prepareContrastConfig(
     const { bgColor, fgColor, contrastModel, searchDirection } = contrastConfig
     const apcachIsOnFg: boolean = fgColor === TO_FIND
 
-    const colorAntagonistOriginal: Oklch = apcachIsOnFg //
-        ? (bgColor as Oklch)
-        : (fgColor as Oklch)
+    const colorAntagonistOriginal = apcachIsOnFg ? bgColor : fgColor
+    if (colorAntagonistOriginal === TO_FIND) throw new Error('apcach: the contrast config names no color to compare with')
 
     const colorAntagonistClamped: Color = clampColorToSpace(colorAntagonistOriginal, colorSpace)
     const colorAntagonist: P3 | Rgb = colorToComps(colorAntagonistClamped, contrastModel, colorSpace)

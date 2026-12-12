@@ -1,6 +1,6 @@
-import type { ContrastConfig_PREPARED } from '../contrast/contrastConfig'
+import type { ContrastConfig_PREPARED } from '../contrast/contrastConfig.ts'
 
-import { antagonistColorLightness } from '../light/antagonistColorLightness'
+import { antagonistColorLightness } from '../light/antagonistColorLightness.ts'
 
 export function chromaLimits(
     //

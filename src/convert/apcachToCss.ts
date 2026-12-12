@@ -1,27 +1,27 @@
 import { parse } from 'culori'
 import { formatCss, formatHex, formatRgb } from 'culori/fn'
-import { Apcach } from '../apcach/apcach'
-import { convertToP3 } from '../culori-utils/culoriUtils'
-import { log } from '../utils/log'
-import { floatingPointToHex } from '../utils/misc'
+import { Apcach } from '../apcach/apcach.ts'
+import { convertToP3 } from '../culori-utils/culoriUtils.ts'
+import { log } from '../utils/log.ts'
+import { floatingPointToHex } from '../utils/misc.ts'
 
 export function apcachToCss(
     color: Apcach,
     format?: 'oklch' | 'rgb' | 'hex' | 'p3' | 'figma-p3',
-): string | undefined {
+): string {
     switch (format) {
         case 'oklch':
             return 'oklch(' + color.lightness * 100 + '% ' + color.chroma + ' ' + color.hue + ')'
 
         case 'rgb':
-            return formatRgb(apcachToCss(color, 'oklch'))
+            return orThrow(formatRgb(apcachToCss(color, 'oklch')), format)
 
         case 'hex':
-            return formatHex(apcachToCss(color, 'oklch'))
+            return orThrow(formatHex(apcachToCss(color, 'oklch')), format)
 
         case 'p3': {
             log('culori > convertToP3 /// apcachToCss')
-            return formatCss(convertToP3(apcachToCss(color, 'oklch')))
+            return orThrow(formatCss(convertToP3(apcachToCss(color, 'oklch'))), format)
         }
 
         case 'figma-p3': {
@@ -41,4 +41,9 @@ export function apcachToCss(
     }
 
     return apcachToCss(color, 'oklch')
+}
+
+function orThrow(css: string | undefined, format: string): string {
+    if (css == null) throw new Error(`apcach: cannot format the color as ${format}`)
+    return css
 }

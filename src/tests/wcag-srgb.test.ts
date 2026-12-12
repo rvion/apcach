@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test'
 
-import { apcach, apcachToCss, crToBg, crToFg, cssToApcach, maxChroma } from '../index'
-import { _assertSimilarOklch } from './_assertSimilarOklch'
+import { apcach, apcachToCss, crToBg, crToFg, cssToApcach, maxChroma } from '../index.ts'
+import { _assertSimilarOklch } from './_assertSimilarOklch.ts'
 
 // ----------------------------------------
 // CONTRAST BELOW THRESHOLD
@@ -608,19 +608,19 @@ test('#26', () => {
     // Implicit search direction
     _assertSimilarOklch(
         apcachToCss(apcach(crToBg('#A1A1A1', 7, 'wcag'), maxChroma(0.2), 300, 100, 'srgb')),
-        'oklch(21.567710653875466% 0.11406250000000002 300)',
+        'oklch(21.53309167618568% 0.11406250000000002 300)',
     )
 
     // AUTO
     _assertSimilarOklch(
         apcachToCss(apcach(crToBg('#A1A1A1', 7, 'wcag', 'auto'), maxChroma(0.2), 300, 100, 'srgb')),
-        'oklch(21.567710653875466% 0.11406250000000002 300)',
+        'oklch(21.53309167618568% 0.11406250000000002 300)',
     )
 
     // DARKER
     _assertSimilarOklch(
         apcachToCss(apcach(crToBg('#A1A1A1', 7, 'wcag', 'darker'), maxChroma(0.2), 300, 100, 'srgb')),
-        'oklch(21.567710653875466% 0.11406250000000002 300)',
+        'oklch(21.53309167618568% 0.11406250000000002 300)',
     )
 
     // LIGHTER

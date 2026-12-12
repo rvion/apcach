@@ -1,7 +1,7 @@
 import { test } from 'bun:test'
 
-import { apcach, apcachToCss, crToBg, crToFg, cssToApcach, maxChroma } from '../index'
-import { _assertSimilarOklch } from './_assertSimilarOklch'
+import { apcach, apcachToCss, crToBg, crToFg, cssToApcach, maxChroma } from '../index.ts'
+import { _assertSimilarOklch } from './_assertSimilarOklch.ts'
 
 // ----------------------------------------
 // CONTRAST BELOW THRESHOLD
@@ -128,13 +128,13 @@ test('#8', () => {
     // Implicit search direction
     _assertSimilarOklch(
         apcachToCss(apcach(crToBg('hsl(223.81 0% 18%)', 70), 0.1, 50, 100, 'p3')),
-        'oklch(84.73875495682994% 0.1 50)',
+        'oklch(84.77289648737212% 0.1 50)',
     )
 
     // AUTO
     _assertSimilarOklch(
         apcachToCss(apcach(crToBg('hsl(223.81 0% 18%)', 70, 'apca', 'auto'), 0.1, 50, 100, 'p3')),
-        'oklch(84.73875495682994% 0.1 50)',
+        'oklch(84.77289648737212% 0.1 50)',
     )
 
     // DARKER
@@ -146,7 +146,7 @@ test('#8', () => {
     // LIGHTER
     _assertSimilarOklch(
         apcachToCss(apcach(crToBg('hsl(223.81 0% 18%)', 70, 'apca', 'lighter'), 0.1, 50, 100, 'p3')),
-        'oklch(84.73875495682994% 0.1 50)',
+        'oklch(84.77289648737212% 0.1 50)',
     )
 })
 
@@ -236,7 +236,7 @@ test('#12', () => {
     // Implicit search direction
     _assertSimilarOklch(
         apcachToCss(apcach(crToBg('color(display-p3 0.012 0.961 0.620)', 70), 0.14, 300, 100, 'p3')),
-        'oklch(38.19379775818805% 0.14 300)',
+        'oklch(38.15277353467045% 0.14 300)',
     )
 
     // AUTO
@@ -244,7 +244,7 @@ test('#12', () => {
         apcachToCss(
             apcach(crToBg('color(display-p3 0.012 0.961 0.620)', 70, 'apca', 'auto'), 0.14, 300, 100, 'p3'),
         ),
-        'oklch(38.19379775818805% 0.14 300)',
+        'oklch(38.15277353467045% 0.14 300)',
     )
 
     // DARKER
@@ -252,7 +252,7 @@ test('#12', () => {
         apcachToCss(
             apcach(crToBg('color(display-p3 0.012 0.961 0.620)', 70, 'apca', 'darker'), 0.14, 300, 100, 'p3'),
         ),
-        'oklch(38.19379775818805% 0.14 300)',
+        'oklch(38.15277353467045% 0.14 300)',
     )
 
     // LIGHTER
@@ -392,13 +392,13 @@ test('#17', () => {
     // Implicit search direction
     _assertSimilarOklch(
         apcachToCss(apcach(crToFg('hsl(223.81 0% 18%)', 70), 0.1, 50, 100, 'p3')),
-        'oklch(84.97774537137623% 0.1 50)',
+        'oklch(84.9436039258545% 0.1 50)',
     )
 
     // AUTO
     _assertSimilarOklch(
         apcachToCss(apcach(crToFg('hsl(223.81 0% 18%)', 70, 'apca', 'auto'), 0.1, 50, 100, 'p3')),
-        'oklch(84.97774537137623% 0.1 50)',
+        'oklch(84.9436039258545% 0.1 50)',
     )
 
     // DARKER
@@ -410,7 +410,7 @@ test('#17', () => {
     // LIGHTER
     _assertSimilarOklch(
         apcachToCss(apcach(crToFg('hsl(223.81 0% 18%)', 70, 'apca', 'lighter'), 0.1, 50, 100, 'p3')),
-        'oklch(84.97774537137623% 0.1 50)',
+        'oklch(84.9436039258545% 0.1 50)',
     )
 })
 
@@ -539,7 +539,7 @@ test('#22', () => {
     // Implicit search direction
     _assertSimilarOklch(
         apcachToCss(apcach(crToFg('color(display-p3 0.369 0.255 0.573)', 70), 0.2, 120, 100, 'p3')),
-        'oklch(90.27890925175777% 0.2 120)',
+        'oklch(90.30554241786338% 0.2 120)',
     )
 
     // AUTO
@@ -547,7 +547,7 @@ test('#22', () => {
         apcachToCss(
             apcach(crToFg('color(display-p3 0.369 0.255 0.573)', 70, 'apca', 'auto'), 0.2, 120, 100, 'p3'),
         ),
-        'oklch(90.27890925175777% 0.2 120)',
+        'oklch(90.30554241786338% 0.2 120)',
     )
 
     // DARKER
@@ -563,7 +563,7 @@ test('#22', () => {
         apcachToCss(
             apcach(crToFg('color(display-p3 0.369 0.255 0.573)', 70, 'apca', 'lighter'), 0.2, 120, 100, 'p3'),
         ),
-        'oklch(90.27890925175777% 0.2 120)',
+        'oklch(90.30554241786338% 0.2 120)',
     )
 })
 
@@ -698,7 +698,7 @@ test('#28', () => {
             ),
             'oklch',
         ),
-        'oklch(84.0385388353885% 0.25242668929235257 162.12847541387188)',
+        'oklch(84.03853888566817% 0.25242668565975773 162.12848304340372)',
     )
 })
 

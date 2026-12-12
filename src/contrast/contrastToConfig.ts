@@ -1,5 +1,5 @@
-import { ContrastConfig_Ext, ContrastConfig } from './contrastConfig'
-import { crToBg } from './crTo'
+import { ContrastConfig_Ext, ContrastConfig } from './contrastConfig.ts'
+import { crToBg } from './crTo.ts'
 
 // TODO: rename that function
 export function contrastToConfig(rawContrast: ContrastConfig_Ext): ContrastConfig {

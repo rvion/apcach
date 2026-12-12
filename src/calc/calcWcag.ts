@@ -1,7 +1,7 @@
-import type { RGB_or_P3 } from '../types'
+import type { RGB_or_P3 } from '../types.ts'
 
 import { rgb, type RGBColor } from 'wcag-contrast'
-import { rgb1to256 } from '../utils/rgb1to256'
+import { rgb1to256 } from '../utils/rgb1to256.ts'
 
 /**
  * Get a score for the contrast between two PreparedColor

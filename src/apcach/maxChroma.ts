@@ -1,7 +1,7 @@
-import type { ColorSpace } from '../types'
-import type { ContrastConfig } from '../contrast/contrastConfig'
-import { apcach, type Apcach } from './apcach'
-import { inColorSpace } from '../culori-utils/inColorSpace'
+import type { ColorSpace } from '../types.ts'
+import type { ContrastConfig } from '../contrast/contrastConfig.ts'
+import { apcach, type Apcach } from './apcach.ts'
+import { inColorSpace } from '../culori-utils/inColorSpace.ts'
 
 export type MaxChromaFn = (
     //

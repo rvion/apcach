@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
 import { parse } from 'culori'
-import { inP3, inSrgb } from '../culori-utils/culoriUtils'
-import { clampColorToSpace } from './clampColorToSpace'
+import { inP3, inSrgb } from '../culori-utils/culoriUtils.ts'
+import { clampColorToSpace } from './clampColorToSpace.ts'
 
 describe('apcach', () => {
     it('does something', () => {
@@ -14,9 +14,9 @@ describe('apcach', () => {
 
         expect(clampColorToSpace(blue, 'p3')).toMatchObject({
             mode: 'p3',
-            r: 0.00007593487415871847,
-            g: 0.0006735193761064716,
-            b: 0.9594334877858083,
+            r: 0.0000759223715754409,
+            g: 0.0006734084320992843,
+            b: 0.9594334622360489,
         })
         expect(clampColorToSpace(blue, 'rgb')).toMatchObject({
             mode: 'rgb',

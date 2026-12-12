@@ -1,16 +1,16 @@
-// @ts-ignore 🔴
 import { inGamut } from 'culori'
 
-import { Apcach } from '../apcach/apcach'
-import { convertToOklch_orThrow } from './culoriUtils'
-import { log } from '../utils/log'
-import { isValidApcach } from '../apcach/isValidApcach'
-import { apcachToCss } from '../convert/apcachToCss'
+import type { Apcach } from '../apcach/apcach.ts'
+import { convertToOklch_orThrow } from './culoriUtils.ts'
+import { log } from '../utils/log.ts'
+import { isValidApcach } from '../apcach/isValidApcach.ts'
+import { apcachToCss } from '../convert/apcachToCss.ts'
+import type { ColorSpace } from '../types.ts'
 
 export function inColorSpace(
     //
     color: string | Apcach,
-    colorSpace = 'p3',
+    colorSpace: ColorSpace = 'p3',
 ) {
     colorSpace = colorSpace === 'srgb' ? 'rgb' : colorSpace
     if (isValidApcach(color)) {

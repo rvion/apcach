@@ -1,6 +1,6 @@
-import { Apcach, apcach } from './apcach'
-import { HueExpr } from '../types'
-import { clipHue } from '../utils/misc'
+import { Apcach, apcach } from './apcach.ts'
+import { HueExpr } from '../types.ts'
+import { clipHue } from '../utils/misc.ts'
 
 export function setHue(
     //

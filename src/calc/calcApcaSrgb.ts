@@ -1,6 +1,6 @@
 import { APCAcontrast, sRGBtoY } from 'apca-w3'
-import type { RGB_or_P3 } from '../types'
-import { ASSERT_NUMBER } from '../utils/assert'
+import type { RGB_or_P3 } from '../types.ts'
+import { ASSERT_NUMBER } from '../utils/assert.ts'
 
 /**
  * return the `Lc` (lightness contrast)

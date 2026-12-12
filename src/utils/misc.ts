@@ -1,5 +1,5 @@
 import type { Oklch } from 'culori'
-import type { RGB_or_P3 } from '../types'
+import type { RGB_or_P3 } from '../types.ts'
 
 /**
  * 1. ensure every oklch properties are set
